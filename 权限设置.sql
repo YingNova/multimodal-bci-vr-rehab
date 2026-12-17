@@ -1,2 +1,2 @@
-GRANT ALL PRIVILEGES ON stroke_rehab_game.* TO 'root'@'localhost' IDENTIFIED BY 'Xka061201！' WITH GRANT OPTION;
+-- 管理员在实际 MySQL 实例上另行管理账号及权限；不要在此脚本中保存密码。
 FLUSH PRIVILEGES;

@@ -275,7 +275,7 @@ CREATE INDEX idx_train_time ON train_real_time_data(train_time);
 
 
 -- 授权本地所有IP访问MySQL，密码为你的MySQL密码（如123456）
-GRANT ALL PRIVILEGES ON stroke_rehab_game.* TO 'root'@'localhost' IDENTIFIED BY 'Xka061201！' WITH GRANT OPTION;
+-- 管理员在实际 MySQL 实例上另行管理账号及权限；不要在此脚本中保存密码。
 FLUSH PRIVILEGES; -- 刷新权限
 
 
