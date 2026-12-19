@@ -1,0 +1,20 @@
+# Unity project caches and generated files if editable projects are added later.
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/.vs/
+**/.idea/
+*.csproj
+*.sln
+*.user
+*.suo
+
+# Local patient/session exports and device logs.
+**/Player.log
+**/output_log.txt
+**/session-*.json
+**/session-*.csv

@@ -1,4 +1,14 @@
 # BCI-DataGrip-MySQL2
+
+## 康复游戏与脑控桥接
+
+仓库除下方的 MySQL 数据库资料外，还包含五个 Windows 康复游戏成品包和 IHNNK/HybridBCI 桥接示例：
+
+- [游戏成品与运行说明](releases/README.md)
+- [Unity 脑控桥接代码与接入说明](bridge/README.md)
+
+`releases/` 中的 ZIP 使用 Git LFS；克隆后运行 `git lfs pull` 再解压。这里保存的是可运行成品，Unity 可编辑工程需另外提供源文件。
+
 AR脑卒中上肢康复系统数据库
 
 一.项目概述
