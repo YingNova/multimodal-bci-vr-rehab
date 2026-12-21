@@ -1,189 +1,131 @@
-# BCI-DataGrip-MySQL2
+# Multimodal BCI-Integrated VR System for Post-Stroke Upper-Limb Rehabilitation
 
-[SQL 脚本目录](sql/README.md) · [五项训练源码](rehab-sync/) · [后端架构](docs/backend-architecture.md) · [换机与云端方案](docs/deployment-and-cloud.md)
+**康游智创 · 基于多模态脑机接口的 VR + AR 脑卒中上肢康复系统**
 
-## 五项训练联机版
+[项目演示](media/README.md) · [五款游戏](releases/README.md) · [运行与部署](rehab-sync/README.md) · [脑控接入](bridge/README.md) · [数据库](sql/README.md)
 
-从 [rehab-sync 目录](rehab-sync/) 获取本机同步服务、Unity 采集组件和桌面接入源码。需要先按[构建与部署说明](rehab-sync/README.md#从源码部署)生成联机版，直接运行原有压缩包不会启用这条写库链路。
+## 项目简介
 
-- [后端架构与联调](docs/backend-architecture.md)涵盖 APP 注册登录、实时采样、断线补传和场次复盘。
-- 在 `stroke_rehab_game` 中依次运行 [五张表及实时视图](sql/rehab-sync/schema.sql) 和 [场次汇总视图](sql/rehab-sync/review.sql)，用 [DataGrip 查询](sql/queries/DataGrip.sql) 核对。
-- [换机部署与云端数据方案](docs/deployment-and-cloud.md)比较单机与机构共享账号、群体统计与个人随访。当前实现只写入本机 MySQL，未启用云同步。
+康游智创将卒中后的上肢动作和注意力训练放进可交互的 Unity 场景。训练者可以用抬臂角度对准时钟刻度、翻转前臂触发舞台效果、用拇指依次触碰其他手指点亮灯塔，也可以用注意力和头动控制飞船。系统把目标、反馈和记录放在同一次训练里，便于回看哪些动作完成了、哪些阶段没有取得有效信号。
 
-## 康复游戏与脑控桥接
+## 五项训练
 
-仓库除下方的 MySQL 数据库资料外，还包含五个 Windows 康复游戏成品包和 IHNNK/HybridBCI 桥接示例：
+| 训练 | 场景中的任务 | 可复核的记录 |
+| --- | --- | --- |
+| **大臂时钟** · 肩外展 | 分侧标定，按时钟刻度提示侧抬上臂，到达目标角度后保持，再放下并重复 | 目标与实际角度、保持时间、躯干侧倾、尝试结果 |
+| **星光舞台** · 前臂旋前旋后 | 依照目标翻转左或右前臂，保持指定方向，触发舞台反馈 | 目标手侧、方向、保持进度、正确、错误和未识别次数 |
+| **星光灯塔** · 对指与握放 | 拇指依次与食指至小指对指，配合握拳、张开动作点亮灯塔并引导小船 | 目标手指、对指距离、分指完成情况、抓握与释放结果 |
+| **脑控飞船** · 注意力与头动 | 用注意力调节速度，以头部倾斜控制方向，按提示眨眼制动 | 信号状态、注意力、头倾角、角速度和制动反应时间 |
+| **多模态融合康复** | 在同一轮训练中切换抬臂、前臂翻转、对指与握放、注意力和头动任务，可按环节练习 | 当前环节、轮次、动作指标以及各通道的有效状态 |
 
-- [后端连接架构与联调指南](docs/backend-architecture.md)（Unity 直连、Python 桥接、Flask API 与 MySQL）
-- [游戏成品与运行说明](releases/README.md)
-- [康游智创 APP 演示视频](media/README.md)
-- [Unity 脑控桥接代码与接入说明](bridge/README.md)
+## 系统架构图
 
-`releases/` 中的 ZIP 使用 Git LFS；克隆后运行 `git lfs pull` 再解压。这里保存的是可运行成品，Unity 可编辑工程需另外提供源文件。
+以大臂时钟为例，摄像头采集姿态，游戏估计目标侧上臂角度并与本轮目标比较。训练者根据画面和语音提示调整动作。记录同时保留躯干侧倾和保持情况，复盘时可以结合目标角度查看动作过程。手部训练使用 MediaPipe 的手部关键点，前臂旋转记录的是方向分类。
 
-## 原版 AR 脑卒中上肢康复系统数据库
+```mermaid
+flowchart LR
+    C["摄像头"] --> P["MediaPipe · 姿态与手部关键点"]
+    H["头环 · EEG / EOG / IMU"] --> B["HybridBCI · 信号处理"]
+    P --> U["Unity · 五项训练"]
+    B -->|"TCP 8000"| U
+    U --> F["视觉与声音反馈"]
+    A["康游智创 APP"] -->|"选择训练并建立场次"| U
+    U --> S["场次采样与质量标记"]
+    S --> D[("本地数据存储")]
+    D --> R["训练记录与复盘"]
+```
 
-一.项目概述
-本项目是一个基于游戏化设计的脑卒中上肢康复训练系统，通过AR技术监测患者关节活动角度，结合趣味性游戏提升康复训练效果。数据库采用MySQL，主要用于存储患者信息、游戏关卡配置、训练数据、临床评估结果等。
-数据库基本信息
-数据库名称: stroke_rehab_game
-字符集: utf8mb4
-排序规则: utf8mb4_unicode_ci
-引擎: InnoDB
+项目设计还包括 P300 / SSVEP 意念控制实验。各成品使用的通道随游戏和设备配置而变。脑控飞船主要使用注意力、头动和眨眼事件。原有指令型游戏也可通过 [Python 桥接链路](docs/backend-architecture.md) 接收控制指令。
 
+## 功能截图
 
-二.数据表结构
-1. patient_info (患者基础信息表)
-   | 字段 | 类型 | 是否为空 | 默认值 | 说明 |
-|------|------|----------|--------|------|
-| patient_id | VARCHAR(20) | NOT NULL | - | 患者唯一标识（住院号/身份证后8位） |
-| patient_name | VARCHAR(50) | NOT NULL | - | 患者姓名 |
-| gender | CHAR(1) | NOT NULL | - | 性别：男/女 |
-| age | INT | NOT NULL | - | 患者年龄 |
-| affected_side | CHAR(1) | NOT NULL | - | 患侧：左/右 |
-| stroke_type | VARCHAR(30) | NOT NULL | - | 卒中类型：缺血性/出血性 |
-| admission_time | DATETIME | - | CURRENT_TIMESTAMP | 康复开始时间 |
-| doctor_name | VARCHAR(50) | - | NULL | 主治医生 |
-| phone | VARCHAR(20) | - | NULL | 家属联系方式 |
-| remark | TEXT | - | NULL | 临床备注（合并症、禁忌等） |
-| pwd | VARCHAR(50) | - | NULL | 登录密码 |
-| doctor_id | VARCHAR(20) | - | NULL | 医生ID |
-| username | VARCHAR(50) | - | NULL | 登录账号（唯一） |
-| role | VARCHAR(20) | - | NULL | 角色 |
+![单机版康复训练页，含大臂时钟、前臂旋前旋后、对指、注意力与头动、多模态融合五个入口](media/screenshots/training.jpg)
 
+| 本机注册与登录 | 个人工作台 |
+| --- | --- |
+| ![单机版登录页](media/screenshots/login.jpg) | ![使用演示账号的个人工作台](media/screenshots/dashboard.jpg) |
 
-2. game_level_config (游戏关卡配置表)
-| 字段 | 类型 | 是否为空 | 默认值 | 说明 |
-|------|------|----------|--------|------|
-| level_id | INT | NOT NULL | - | 关卡自增ID（主键） |
-| game_name | VARCHAR(50) | NOT NULL | - | 康复游戏名称 |
-| train_part | VARCHAR(30) | NOT NULL | - | 训练部位/动作 |
-| level_name | VARCHAR(50) | NOT NULL | - | 关卡名称 |
-| target_angle | DECIMAL(5,2) | NOT NULL | - | 目标关节角度(°) |
-| angle_tolerance | DECIMAL(5,2) | - | 5.00 | 角度容错度(°) |
-| train_duration | INT | NOT NULL | - | 单关训练时长(秒) |
-| difficulty | VARCHAR(10) | NOT NULL | - | 难度等级：简单/中等/困难 |
-| game_remark | VARCHAR(200) | - | NULL | 关卡规则说明 |
+以上界面来自 SQLite 单机版的演示账号。[观看原版 APP 的操作演示](media/rehab-app-demo.mp4)。
 
+## 如何读训练记录
 
-3. train_real_time_data (训练实时数据表)
-| 字段 | 类型 | 是否为空 | 默认值 | 说明 |
-|------|------|----------|--------|------|
-| data_id | BIGINT | NOT NULL | - | 实时数据自增ID |
-| patient_id | VARCHAR(20) | NOT NULL | - | 患者ID |
-| level_id | INT | NOT NULL | - | 关卡ID |
-| train_time | DATETIME | - | CURRENT_TIMESTAMP | 动作采集时间 |
-| shoulder_abduction | DECIMAL(5,2) | - | NULL | 肩外展角度(°) |
-| elbow_extension | DECIMAL(5,2) | - | NULL | 肘伸展角度(°) |
-| forearm_rotation | DECIMAL(5,2) | - | NULL | 前臂旋前/旋后角度(°) |
-| action_score | INT | - | 0 | 单动作得分(0-10) |
-| is_qualified | TINYINT(1) | - | 0 | 动作是否达标：0=否，1=是 |
-| compensation | VARCHAR(50) | - | NULL | 代偿动作：耸肩/躯干侧倾/腕屈曲/无 |
-| compensation_score | INT | - | 100 | 代偿评分(100=无代偿，分数越低越严重) |
-| device_type | VARCHAR(30) | - | 'AR手机' | 数据采集设备 |
-| game_score | INT | - | 0 | 游戏累计得分 |
+- **评估背景**　可分别转录专业人员评定的上肢和手 Brunnstrom 分期、FMA-UE 上肢运动分和评估日期，另记患侧、辅助方式与训练前后的疼痛和疲劳。未知项留空。
+- **过程记录**　从接入采集组件的 APP 启动游戏，每次启动建立一个场次。训练时约每 0.5 秒记录一次状态。准备、暂停、键盘练习、追踪丢失和动作达标应分别看待。
+- **结果解读**　同一任务应结合训练侧、目标和辅助方式对照。信号有效时长不能直接表示动作完成量。游戏得分不能代替临床评估，系统不根据分数自动判定分期或生成处方。
 
+## 运行版本
 
-4. stage_assessment (阶段临床评估数据表)
-| 字段 | 类型 | 是否为空 | 默认值 | 说明 |
-|------|------|----------|--------|------|
-| assess_id | INT | NOT NULL | - | 评估自增ID（主键） |
-| patient_id | VARCHAR(20) | NOT NULL | - | 患者ID |
-| assess_time | DATETIME | - | CURRENT_TIMESTAMP | 评估时间 |
-| assess_cycle | VARCHAR(20) | NOT NULL | - | 评估周期：第1周/康复中期等 |
-| avg_shoulder_angle | DECIMAL(5,2) | - | NULL | 平均肩外展角度(°) |
-| avg_elbow_angle | DECIMAL(5,2) | - | NULL | 平均肘伸展角度(°) |
-| avg_forearm_angle | DECIMAL(5,2) | - | NULL | 平均前臂旋转角度(°) |
-| qualified_rate | DECIMAL(5,2) | - | NULL | 动作达标率(%) |
-| avg_compensation_score | INT | - | NULL | 平均代偿评分 |
-| FMA_UE_score | INT | - | 0 | FMA上肢量表评分(0-66) |
-| ARAT_score | INT | - | 0 | ARAT上肢功能评分(0-57) |
-| doctor_evaluation | TEXT | - | NULL | 医生评估意见 |
-| next_train_plan | TEXT | - | NULL | 后续训练计划 |
+| 版本 | 如何使用 | 存储位置 |
+| --- | --- | --- |
+| 原始 Windows 成品 | 见 [releases](releases/README.md)，使用 Git LFS 拉取后解压。可单独体验游戏 | 原版程序各自管理，单独运行不会自动绑定新版账号 |
+| MySQL 联机版 | 用 [rehab-sync](rehab-sync/README.md) 构建 APP，按顺序运行 [建表脚本](sql/rehab-sync/schema.sql) 与 [汇总视图](sql/rehab-sync/review.sql) | 本机 MySQL 8，通过 [DataGrip 查询](sql/queries/DataGrip.sql) 核对 |
+| SQLite 单机版 | 使用单独分发的 Windows x64 安装包，或从[单机版源码](standalone/README.md)构建。包内含 APP、五款游戏和所需运行环境。无需另装 Python、MySQL 或 DataGrip | 当前 Windows 用户的本地数据库，账号和记录与 MySQL 版独立 |
 
+使用摄像头动作识别时请授权相机。要使用真实脑控输入，请在兼容的 HybridBCI 平台连接头环并开启在线模式，确认游戏与平台端口一致。安装包不含头环驱动和厂商平台。键盘练习仅供熟悉任务和调试。
 
-5. doctor_info (医生信息表)
-| 字段 | 类型 | 是否为空 | 默认值 | 说明 |
-|------|------|----------|--------|------|
-| doctor_id | VARCHAR(20) | NOT NULL | - | 医生ID（主键） |
-| doctor_name | VARCHAR(50) | NOT NULL | - | 医生姓名 |
-| gender | CHAR(2) | - | NULL | 性别 |
-| department | VARCHAR(50) | - | NULL | 科室（如康复科） |
-| phone | VARCHAR(20) | - | NULL | 手机号 |
-| username | VARCHAR(50) | NOT NULL | - | 登录账号（和姓名区分） |
-| pwd | VARCHAR(50) | NOT NULL | - | 登录密码 |
-| create_time | DATETIME | - | CURRENT_TIMESTAMP | 创建时间 |
-| role | VARCHAR(20) | - | NULL | 角色 |
+## 环境要求
 
+| 场景 | 需要准备 |
+| --- | --- |
+| 运行 SQLite 安装包 | Windows 10 / 11 x64、.NET Framework 4.8，系统盘建议预留 3 GB。内置 Python 运行环境与 SQLite |
+| 运行 MySQL 联机版 | Windows x64、Python 3.13、MySQL 8 和 [依赖清单](rehab-sync/requirements.txt)。DataGrip 仅用于查询 |
+| 从源码构建 | Windows x64、Unity 2022.3.62f2c1 的 Mono 工具链、Python 3.13、原版 APP 与 5 个完整游戏目录。单机版构建还需 Node.js 和 Windows 编译工具 |
+| 真实设备输入 | 肩臂和手部动作用摄像头。头环任务需兼容的设备、驱动、蓝牙及 HybridBCI |
 
-6. escort_info (陪同人员表)
-| 字段 | 类型 | 是否为空 | 默认值 | 说明 |
-|------|------|----------|--------|------|
-| escort_id | VARCHAR(20) | NOT NULL | - | 陪同人员ID（主键） |
-| escort_name | VARCHAR(50) | NOT NULL | - | 陪同人员姓名 |
-| gender | CHAR(2) | - | NULL | 性别 |
-| relation | VARCHAR(30) | - | NULL | 与患者关系（家属/护工等） |
-| patient_id | VARCHAR(20) | - | NULL | 关联患者ID（仅存储，暂不关联） |
-| phone | VARCHAR(20) | - | NULL | 手机号 |
-| username | VARCHAR(50) | NOT NULL | - | 登录账号（唯一） |
-| pwd | VARCHAR(50) | NOT NULL | - | 登录密码 |
-| create_time | DATETIME | - | CURRENT_TIMESTAMP | 创建时间 |
-| role | VARCHAR(20) | - | NULL | 角色 |
+## 安装与运行
 
+### 方式一 · 给训练者安装单机版
 
-7.外键关系
-train_real_time_data.patient_id → patient_info.patient_id
-train_real_time_data.level_id → game_level_config.level_id
-stage_assessment.patient_id → patient_info.patient_id
+1. 在目标电脑运行单独分发的 `Kangyou-Standalone-1.0.0-x64.exe`。仓库内的 `kangyouzhichuang-app-2.14.zip` 是原版 APP，不能替代这个安装程序。
+2. 从开始菜单或桌面打开「康游智创单机版」，注册本机账号。再次打开会提示已注册，输入密码登录。
+3. 在「康复训练」选择动作。若需头环，在「设置」中选择 HybridBCI 主程序，连接设备并开启在线采集，然后启动游戏。
+4. 退出游戏后，在「最近 60 场记录」打开「详情」。本机数据与 MySQL 联机版独立。卸载程序保留训练记录。
 
+### 方式二 · 获取源码与原版游戏
 
-8.索引
-idx_patient_id: 在 train_real_time_data 表上的 patient_id 列
-idx_level_id: 在 train_real_time_data 表上的 level_id 列
-idx_train_time: 在 train_real_time_data 表上的 train_time 列
+有仓库权限的账号可使用 **Code → Download ZIP**。仓库已开启在归档中包含 Git LFS 对象。之前下载的 133 或 134 字节 ZIP 仅是指针，需要重新获取。使用 Git 时执行以下命令。
 
+```powershell
+git lfs install
+git clone https://github.com/yyq080829/multimodal-bci-vr-rehab.git
+Set-Location multimodal-bci-vr-rehab
+git lfs pull
+.\releases\verify-download.ps1
+```
 
-9.使用示例
-(1)查询特定患者的训练历史（请在本地会话绑定 @patient_id）
-SELECT * FROM train_real_time_data 
-WHERE patient_id = @patient_id
-ORDER BY train_time DESC LIMIT 10;
+[游戏包清单](releases/README.md)列出了每个程序入口和解压要求。只想体验游戏时，将相应的 ZIP 解压到独立目录，保留 `*_Data` 及运行库。
 
-(2)获取某关卡的平均成绩
-SELECT AVG(action_score) as avg_score, 
-       COUNT(*) as total_attempts 
-FROM train_real_time_data 
-WHERE level_id = 1;
+### 方式三 · 构建 MySQL 联机版
 
-（3）查看患者阶段评估结果
-SELECT * FROM stage_assessment 
-WHERE patient_id = @patient_id
-ORDER BY assess_time DESC;
+先按[本机环境配置](rehab-sync/README.md#从源码部署)解压原包、设置目录，并在本机准备空的 `stroke_rehab_game` 库和仓库外的数据库凭证。在仓库根目录执行以下命令。
 
+```powershell
+Set-Location rehab-sync
+python -m pip install -r requirements.txt
+python service.py --install
+python prepare.py copy sensors app
+& ".\Release\康游智创.exe"
+```
 
+训练时可重复查询 `rehab_latest` 核对采样序号。训练后从 `rehab_session_review` 查看分侧指标和有效信号时长。
 
-三.注意事项
-所有时间字段默认为当前时间戳
-患者ID建议使用住院号或身份证后8位确保唯一性
-训练数据表包含大量实时数据，建议定期备份和清理
-外键约束使用CASCADE模式，删除患者信息时会自动删除相关数据
-密码字段应使用加密存储，生产环境注意安全
+## 目录说明
 
+| 目录 | 内容 |
+| --- | --- |
+| [standalone/](standalone/) | SQLite 单机版服务、桌面接入、安装程序构建与测试 |
+| [rehab-sync/](rehab-sync/) | MySQL 联机版、共享 Unity 采集组件与原包适配 |
+| [bridge/](bridge/) | 头环直连示例与模拟器 |
+| [sql/](sql/README.md) | SQLite 和 MySQL 表结构、查询脚本、旧库字典 |
+| [docs/](docs/) | 数据流、端口排查、部署和云端方案 |
+| [media/](media/) | 功能截图与演示视频 |
+| [releases/](releases/) | Git LFS 管理的原版桌面 APP 和五个游戏 ZIP |
 
+## 开发资料
 
+- [后端连接架构与联调](docs/backend-architecture.md) · 本地注册、登录、五项采样、补传、旧版 Flask 接口与端口排查
+- [SQL 文件索引](sql/README.md) · 联机版脚本、查询和原版资料
+- [原版数据表字段与关系](sql/legacy/README.md) · 旧库维护参考
+- [跨电脑部署与云端数据方案](docs/deployment-and-cloud.md) · 单机与共享账号、群体统计与个人随访。云端方案尚未启用
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+本项目用于康复辅助训练与研究展示。请在专业人员指导下选择适合的训练任务与强度。仓库不用于存放实际患者记录、账号凭证、采集日志或数据库备份。
