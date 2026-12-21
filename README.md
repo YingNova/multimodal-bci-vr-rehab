@@ -1,5 +1,15 @@
 # BCI-DataGrip-MySQL2
 
+[SQL 脚本目录](sql/README.md) · [五项训练源码](rehab-sync/) · [后端架构](docs/backend-architecture.md) · [换机与云端方案](docs/deployment-and-cloud.md)
+
+## 五项训练联机版
+
+从 [rehab-sync 目录](rehab-sync/) 获取本机同步服务、Unity 采集组件和桌面接入源码。需要先按[构建与部署说明](rehab-sync/README.md#从源码部署)生成联机版，直接运行原有压缩包不会启用这条写库链路。
+
+- [后端架构与联调](docs/backend-architecture.md)涵盖 APP 注册登录、实时采样、断线补传和场次复盘。
+- 在 `stroke_rehab_game` 中依次运行 [五张表及实时视图](sql/rehab-sync/schema.sql) 和 [场次汇总视图](sql/rehab-sync/review.sql)，用 [DataGrip 查询](sql/queries/DataGrip.sql) 核对。
+- [换机部署与云端数据方案](docs/deployment-and-cloud.md)比较单机与机构共享账号、群体统计与个人随访。当前实现只写入本机 MySQL，未启用云同步。
+
 ## 康复游戏与脑控桥接
 
 仓库除下方的 MySQL 数据库资料外，还包含五个 Windows 康复游戏成品包和 IHNNK/HybridBCI 桥接示例：
@@ -11,7 +21,7 @@
 
 `releases/` 中的 ZIP 使用 Git LFS；克隆后运行 `git lfs pull` 再解压。这里保存的是可运行成品，Unity 可编辑工程需另外提供源文件。
 
-AR脑卒中上肢康复系统数据库
+## 原版 AR 脑卒中上肢康复系统数据库
 
 一.项目概述
 本项目是一个基于游戏化设计的脑卒中上肢康复训练系统，通过AR技术监测患者关节活动角度，结合趣味性游戏提升康复训练效果。数据库采用MySQL，主要用于存储患者信息、游戏关卡配置、训练数据、临床评估结果等。
@@ -134,9 +144,9 @@ idx_train_time: 在 train_real_time_data 表上的 train_time 列
 
 
 9.使用示例
-(1)查询特定患者的训练历史
+(1)查询特定患者的训练历史（请在本地会话绑定 @patient_id）
 SELECT * FROM train_real_time_data 
-WHERE patient_id = '202505001' 
+WHERE patient_id = @patient_id
 ORDER BY train_time DESC LIMIT 10;
 
 (2)获取某关卡的平均成绩
@@ -147,7 +157,7 @@ WHERE level_id = 1;
 
 （3）查看患者阶段评估结果
 SELECT * FROM stage_assessment 
-WHERE patient_id = '202505001' 
+WHERE patient_id = @patient_id
 ORDER BY assess_time DESC;
 
 

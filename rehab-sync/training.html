@@ -1,0 +1,48 @@
+<section class="view" id="view-training">
+  <style>
+  #view-training .ky-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+  #view-training label{display:grid;gap:6px;font-size:12px;color:var(--muted)}
+  #view-training input,#view-training select{border:1px solid var(--border);border-radius:9px;background:#fbfdff;padding:9px 10px;min-width:0;width:100%;font:inherit;font-size:14px;color:#18395a}
+  #view-training .ky-note{color:var(--muted);font-size:13px;line-height:1.7;margin:6px 0 14px}
+  #view-training .ky-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px;margin:16px 0}
+  #view-training .ky-game{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-top:3px solid var(--ky)}
+  #view-training .ky-game h3{margin:0;font-size:17px}
+  #view-training .ky-game p{flex:1;color:var(--muted);font-size:13px;line-height:1.7}
+  #view-training .ky-game .btn{padding:9px 16px}
+  #view-training .ky-game i{color:var(--ky)}
+  #review-pane[hidden],#post-form[hidden]{display:none}
+  #train-timeline .tl-time,#dash-timeline .tl-time{white-space:normal;line-height:1.6}
+  </style>
+  <div class="vh"><h2>康复训练 <span class="vh-sub">五项训练 · 按当前账号记录</span></h2><span id="sync-health" class="chip chip-blue">正在检查连接</span></div>
+  <form class="card" id="session-form" onsubmit="return false">
+    <h3><i class="fas fa-clipboard-list"></i>训练前记录</h3>
+    <p class="ky-note">请使用受训者自己的账号。分期和量表仅转录专业人员已有的评估结果，未知项留空。游戏表现不会换算成临床分期。</p>
+    <div class="ky-form">
+      <label>患侧<select id="ky-side"><option value="unknown">未记录</option><option value="left">左侧</option><option value="right">右侧</option><option value="both">双侧</option></select></label>
+      <label>辅助方式<select id="ky-assist"><option value="unknown">未记录</option><option value="independent">独立完成</option><option value="assisted">他人辅助</option><option value="supported">器具支撑</option></select></label>
+      <label>Brunnstrom · 上肢<select id="ky-arm">STAGE_OPTIONS</select></label>
+      <label>Brunnstrom · 手<select id="ky-hand">STAGE_OPTIONS</select></label>
+      <label>FMA-UE 运动分（0–66）<input type="number" id="ky-fma" min="0" max="66" placeholder="未评估"></label>
+      <label>原评估日期<input type="date" id="ky-date"></label>
+      <label>训练前疼痛（0–10）<input id="ky-pain" type="number" min="0" max="10" placeholder="选填"></label>
+      <label>训练前疲劳（0–10）<input id="ky-fatigue" type="number" min="0" max="10" placeholder="选填"></label>
+    </div>
+  </form>
+  <div class="ky-games">GAME_CARDS</div>
+  <div class="card" style="margin-bottom:16px;display:flex;gap:18px;align-items:center">
+    <div style="flex:1"><h3 style="margin:0">头环连接</h3><p class="ky-note" style="margin:5px 0">先在 HybridBCI 进入多模态在线模式并开始，再从本页启动游戏。平台端口使用 8000，避免同时启动两个游戏。</p></div>
+    <button class="btn btn-outline" onclick="launchPlatform()">打开 HybridBCI</button>
+  </div>
+  <form id="post-form" class="card" hidden style="margin-bottom:16px" onsubmit="event.preventDefault();saveAfter()">
+    <h3 id="post-title"></h3>
+    <div class="ky-form" style="align-items:end">
+      <label>训练后疼痛（0–10）<input id="post-pain" type="number" min="0" max="10" placeholder="选填"></label>
+      <label>训练后疲劳（0–10）<input id="post-fatigue" type="number" min="0" max="10" placeholder="选填"></label>
+      <button class="btn btn-outline">保存自评</button>
+    </div>
+  </form>
+  <div class="card" hidden id="review-pane" style="margin-bottom:16px"></div>\n  <div class="card"><h3><i class="fas fa-clock-rotate-left"></i>最近 60 场记录</h3>
+    <p class="ky-note">一次启动记一场。采样包括准备和暂停阶段，信号有效不代表动作达标。0 分表示无疼痛或疲劳，10 分表示最强。</p>
+    <ul class="tl" id="train-timeline"></ul>
+  </div>
+</section>
