@@ -21,13 +21,13 @@
 | `KY_UNITY_DATA` | Unity 编辑器的 `Editor/Data`，默认使用 Program Files 下的 2022.3.62f2c1 |
 | `KY_PLATFORM_EXE` | HybridBCI 可执行文件完整路径，也可在构建后的 APP 设置里选择 |
 
-~~~text
+```text
 Arm/SkyClock Arm Rehab.exe
 XuanQianXuanHou/BilibiliChangjingStudy.exe
 Finger/HandsRehab2.exe
 brain/BrainOnly/BrainRehab2.exe
 brain/MultimodalBCI/SpringRehab.exe
-~~~
+```
 
 ## 第一次使用
 
@@ -52,7 +52,7 @@ brain/MultimodalBCI/SpringRehab.exe
 
 ## 数据怎么走
 
-~~~mermaid
+```mermaid
 flowchart LR
   P[患者本人] --> A[Electron 联机版]
   A <-->|本机私有管道| S[Python 同步服务]
@@ -65,7 +65,7 @@ flowchart LR
   S -->|本机 3306| M[(stroke_rehab_game)]
   M --> V[实时与汇总视图]
   V --> D[DataGrip]
-~~~
+```
 
 - APP 主进程使用私有管道启动本地服务。游戏无需数据库口令。注册和成功登录事务提交后才返回。新口令以 scrypt 哈希保存，登录事件只保存账号、事件种类和时间。新登录提示只保留最近的账号名与角色，关闭后需要重新验证密码。
 - 旧 MySQL 账号在成功验证旧密码后建立映射，旧表保持原样。旧表跨角色重名时需要核实身份。原 APP 的本机注册记录仅在当前用户能读取该存储且原密码验证通过时逐个迁入。若数据库已有同名身份，以数据库验证为准。旧内置演示凭证没有导入。
@@ -104,4 +104,3 @@ flowchart LR
 - `test_mysql.py` 使用临时数据库及五个真正的 Unity 进程，验证进程存活时连续入库、重放去重、账号隔离、分期与训练后自评。
 - `test_desktop.py` 使用临时用户目录和临时库，验证实际 APP 注册、关掉重开、提示、登录、从页面启动大臂时钟、读取新样本和详情、迁入旧本机注册记录。
 - `test_quality.py` 使用明确的模拟输入，验证五项统计、排除练习和无效帧、断线后补传。测试自动清除其创建的临时库。
-- 以上验证没有进行患者训练，也没有用真实头环和摄像头校准每一项读数。首次使用建议先完成一次有设备的短时联调，核对游戏显示的当前侧、任务、信号状态及计数与实时视图一致。遇到没有有效数据时先看设备和练习模式，避免把无信号判断为功能下降。
