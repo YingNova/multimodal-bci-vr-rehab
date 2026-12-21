@@ -4,6 +4,7 @@
 
 仓库除下方的 MySQL 数据库资料外，还包含五个 Windows 康复游戏成品包和 IHNNK/HybridBCI 桥接示例：
 
+- [后端连接架构与联调指南](docs/backend-architecture.md)（Unity 直连、Python 桥接、Flask API 与 MySQL）
 - [游戏成品与运行说明](releases/README.md)
 - [康游智创 APP 演示视频](media/README.md)
 - [Unity 脑控桥接代码与接入说明](bridge/README.md)
