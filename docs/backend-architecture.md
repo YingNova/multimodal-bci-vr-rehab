@@ -10,9 +10,13 @@
 | 头环控制或旧系统联调 | HybridBCI 直连或旧版 Python 桥接、Flask | 本文后半部分的原有链路 |
 | 分发到其他电脑、云端统计或随访 | [两种部署方式与两种云端用途](deployment-and-cloud.md) | 设计方案，未启用云端上传 |
 
+## 两种本地存储方式
+
+[SQLite 单机版](../standalone/README.md)与 MySQL 联机版共享游戏采集方式，区别在于本地服务的存储和运行环境。单机版使用内置运行环境并自动创建个人 SQLite 文件。联机版由本机 MySQL 保存账号和训练数据。两端不会自动互传账号或训练记录。
+
 ## 联机版的数据流
 
-~~~mermaid
+```mermaid
 flowchart TB
     A["Electron · 康游智创 2.14 联机版"] <-->|"私有管道 · JSON 行"| S["service.py · 账号、场次与同步"]
     S -->|"建立场次后启动"| U["Unity 游戏 + RehabSensor.dll"]
@@ -24,7 +28,7 @@ flowchart TB
     S <-->|"本机 3306 · PyMySQL"| D[("stroke_rehab_game")]
     D --> V["rehab_latest / rehab_session_review"]
     V --> G["DataGrip 开发核验"]
-~~~
+```
 
 1. **账号**　[桌面主进程](../rehab-sync/desktop-main.js) 仅向本地页面开放指定操作。[Python 服务](../rehab-sync/service.py) 在数据库事务中写入新账号、scrypt 口令哈希及注册或成功登录事件。下次打开时在同一用户配置下提示已注册，仍需验证密码。可验证的旧账号按原身份迁入，不自动导入原库明细。
 2. **场次**　APP 以登录身份建立评估快照和场次。分别转录上肢和手的 Brunnstrom 分期、FMA-UE 运动分、评估日期，以及患侧和辅助方式。训练前后可记录疼痛与疲劳。未知项留空。游戏表现不用于自动判定临床分期。
@@ -36,20 +40,20 @@ flowchart TB
 
 在 `stroke_rehab_game` 中按顺序执行 [schema.sql](../sql/rehab-sync/schema.sql) 和 [review.sql](../sql/rehab-sync/review.sql)。共五张表、两个查询视图。详见[本机配置与构建](../rehab-sync/README.md#从源码部署)。不要把旧版训练汇总表和新版采样表拼接计数。
 
-~~~mermaid
+```mermaid
 erDiagram
     rehab_account ||--o{ rehab_auth_event : logs
     rehab_account ||--o{ rehab_assessment : records
     rehab_account ||--o{ rehab_session : owns
     rehab_assessment o|--o{ rehab_session : contextualizes
     rehab_session ||--o{ rehab_sample : contains
-~~~
+```
 
 用 [DataGrip.sql](../sql/queries/DataGrip.sql) 按下列顺序验证。脚本只有查询和会话变量，不含数据库导出。
 
 - 注册后重启 APP，确认提示已注册并要求重新登录。检查 `rehab_auth_event` 有注册、登录事件。
 - 从「康复训练」进入游戏。在进程运行时重复查看 `rehab_latest`。序号增长而有效数为零时，先检查练习模式、动作阶段、左右侧、摄像头或头环状态。
-- 退出游戏后核对 `rehab_session_review` 和训练后自评。各进程在隔离库中完成了连续入库测试，真实佩戴和动作测量精度仍需现场验证。
+- 退出游戏后核对 `rehab_session_review` 和训练后自评。
 
 ## 原有头环直连、Python 桥接与 Flask 接口
 
@@ -203,11 +207,11 @@ Get-NetTCPConnection |
 - **[master 的 Python 后端][backend]** 是本文 HTTP、TCP 和数据表说明的基准，核对版本为 `85cbeb6`。只下载 `main` 不会得到 `backend/app.py`。如需同时保留两个分支，可在 `main` 的本地克隆中运行 `git fetch origin master`，再用 `git worktree add --detach ../bci-backend FETCH_HEAD` 在相邻目录检出后端。
 - **另有本地 11.2 扩展版**，包含通用游戏指标 `/api/game/report`、按游戏分表的 `/api/gamedata/<game_key>/report`、管理和脱敏导出接口 `/api/admin/*`。这组路由未在上述 `master` 版本注册。若客户端使用这些地址，先核对部署版本。扩展版的云端上传还依赖单独配置的接收服务。
 
-[app]: https://github.com/yyq080829/BCI-DataGrip-MySQL2/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/app.py
-[config]: https://github.com/yyq080829/BCI-DataGrip-MySQL2/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/config.py
-[bridge]: https://github.com/yyq080829/BCI-DataGrip-MySQL2/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/services/bci_bridge_server.py
-[training]: https://github.com/yyq080829/BCI-DataGrip-MySQL2/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/training.py
-[monitor]: https://github.com/yyq080829/BCI-DataGrip-MySQL2/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/monitor.py
-[auth]: https://github.com/yyq080829/BCI-DataGrip-MySQL2/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/auth.py
-[models]: https://github.com/yyq080829/BCI-DataGrip-MySQL2/tree/85cbeb6c73db74e675efc756b03d500c002e3110/backend/models
-[backend]: https://github.com/yyq080829/BCI-DataGrip-MySQL2/tree/85cbeb6c73db74e675efc756b03d500c002e3110/backend
+[app]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/app.py
+[config]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/config.py
+[bridge]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/services/bci_bridge_server.py
+[training]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/training.py
+[monitor]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/monitor.py
+[auth]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/auth.py
+[models]: https://github.com/yyq080829/multimodal-bci-vr-rehab/tree/85cbeb6c73db74e675efc756b03d500c002e3110/backend/models
+[backend]: https://github.com/yyq080829/multimodal-bci-vr-rehab/tree/85cbeb6c73db74e675efc756b03d500c002e3110/backend
