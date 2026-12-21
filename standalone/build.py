@@ -46,7 +46,19 @@ def engine():
             z.write(f,rel.as_posix())
 def page():
     lines=(SOURCE/'app/index.html').read_text('utf8').splitlines()
-    assert 'MySQL' in lines[308] and 'function enterApp' in lines[1020] and len(lines)>=1819
+    # The 2.14 training fragment can have a final newline or end at </section>.
+    # Keep one blank line before the scale section in both layouts.
+    scale=next((i for i,l in enumerate(lines) if 'id="view-scale"' in l),None)
+    if scale is None or scale<2 or '康复量表' not in lines[scale-1]:
+        raise ValueError('Expected the 2.14 assessment section after the training cards')
+    end=scale-1
+    while end>0 and not lines[end-1].strip():
+        end-=1
+    if end==0 or lines[end-1].strip()!='</section>':
+        raise ValueError('Unexpected 2.14 training section boundary')
+    lines[end:scale-1]=['']
+    if len(lines)<1819 or 'MySQL' not in lines[308] or 'function enterApp' not in lines[1020]:
+        raise ValueError('Expected the linked desktop 2.14 template')
     def quick(view,icon,title,desc,link):
         return f"""<div class="card quick" onclick="switchView('{view}')"><div class="q-icon" style="background:var(--primary-100);color:var(--primary)"><i class="fas {icon}"></i></div><div class="q-title">{title}</div><div class="q-sub">{desc}</div><div class="q-status">{link}</div></div>"""
     config="""<div class="card">
