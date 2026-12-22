@@ -49,6 +49,49 @@ flowchart LR
 
 以上界面使用单机版演示账号。观看 [APP 操作演示](media/APP-demo.mp4) 或 [康复游戏演示](releases/rehab-app-demo.mp4)。如果 GitHub 无法在线预览，请点击视频页的 **Download raw file** 下载后播放。
 
+### 四个独立训练游戏
+
+| 大臂时钟 · 四季天空时钟 | 前臂旋前旋后 · 星光舞台 |
+| --- | --- |
+| ![大臂时钟春季场景，骨架对准目标刻度后得分](media/screenshots/games/arm-spring.jpg) | ![星光舞台的手部骨架、目标方向和保持进度](media/screenshots/games/forearm-stage.jpg) |
+| 侧抬上臂对准目标刻度，按画面提示保持和放下。 | 按提示翻转前臂，查看当前识别方向和保持进度。 |
+| **对指康复 · 星光灯塔** | **脑机注意力与头动康复 · 春日草地** |
+| ![星光灯塔中的中指对指提示、手部预览和训练明细](media/screenshots/games/hand-lighthouse.jpg) | ![春日草地的头动躲避任务和头环状态](media/screenshots/games/bci-meadow.jpg) |
+| 按目标手指完成对指，配合握拳与张开动作。 | 在航行场景中使用注意力和头动完成躲避、穿环等任务。 |
+
+<details>
+<summary>查看更多大臂时钟与脑机航行场景</summary>
+
+| 大臂时钟 · 夏天 | 大臂时钟 · 秋天 |
+| --- | --- |
+| ![夏天场景的 60 度目标和保持条](media/screenshots/games/arm-summer.jpg) | ![秋天场景的右臂活动范围目标](media/screenshots/games/arm-autumn.jpg) |
+| **大臂时钟 · 冬天** | **脑机航行 · 秋季星空** |
+| ![冬天场景的左臂活动范围目标](media/screenshots/games/arm-winter.jpg) | ![秋季星空的飞船穿环与头环状态](media/screenshots/games/bci-starry.jpg) |
+| **脑机航行 · 春季浅青海湾** | **脑机航行 · 夏日雨林** |
+| ![春季浅青海湾的浮标航道](media/screenshots/games/bci-bay.jpg) | ![夏日雨林的飞行画面和头环状态](media/screenshots/games/bci-rainforest.jpg) |
+
+</details>
+
+### 多模态融合康复
+
+星空航行的靠星环节将头环注意力输入与前臂旋前、旋后结合。画面可同时呈现头环状态、手部骨架及动作提示。
+
+| 靠星环节 | 前臂旋前提示 |
+| --- | --- |
+| ![融合游戏中的星空靠星环节和手势画面](media/screenshots/games/fusion-approach.jpg) | ![融合游戏中的手部骨架和左手旋前提示](media/screenshots/games/fusion-palm.jpg) |
+
+### 在线播放
+
+播放器提供原视频的完整压缩副本。
+
+#### 桌面 APP 演示
+
+https://github.com/user-attachments/assets/d4f4f63e-f703-4a05-a894-7a50a27d38b7
+
+#### 康复游戏演示
+
+https://github.com/user-attachments/assets/f7b40e6a-0cd5-4025-bec7-48adb1878717
+
 ## 如何读训练记录
 
 - **评估背景**　可分别转录专业人员评定的上肢和手 Brunnstrom 分期、FMA-UE 上肢运动分和评估日期，另记患侧、辅助方式与训练前后的疼痛和疲劳。未知项留空。
