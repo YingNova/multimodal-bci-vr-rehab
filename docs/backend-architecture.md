@@ -207,11 +207,11 @@ Get-NetTCPConnection |
 - **[master 的 Python 后端][backend]** 是本文 HTTP、TCP 和数据表说明的基准，核对版本为 `85cbeb6`。只下载 `main` 不会得到 `backend/app.py`。如需同时保留两个分支，可在 `main` 的本地克隆中运行 `git fetch origin master`，再用 `git worktree add --detach ../bci-backend FETCH_HEAD` 在相邻目录检出后端。
 - **另有本地 11.2 扩展版**，包含通用游戏指标 `/api/game/report`、按游戏分表的 `/api/gamedata/<game_key>/report`、管理和脱敏导出接口 `/api/admin/*`。这组路由未在上述 `master` 版本注册。若客户端使用这些地址，先核对部署版本。扩展版的云端上传还依赖单独配置的接收服务。
 
-[app]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/app.py
-[config]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/config.py
-[bridge]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/services/bci_bridge_server.py
-[training]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/training.py
-[monitor]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/monitor.py
-[auth]: https://github.com/yyq080829/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/auth.py
-[models]: https://github.com/yyq080829/multimodal-bci-vr-rehab/tree/85cbeb6c73db74e675efc756b03d500c002e3110/backend/models
-[backend]: https://github.com/yyq080829/multimodal-bci-vr-rehab/tree/85cbeb6c73db74e675efc756b03d500c002e3110/backend
+[app]: https://github.com/YingNova/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/app.py
+[config]: https://github.com/YingNova/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/config.py
+[bridge]: https://github.com/YingNova/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/services/bci_bridge_server.py
+[training]: https://github.com/YingNova/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/training.py
+[monitor]: https://github.com/YingNova/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/monitor.py
+[auth]: https://github.com/YingNova/multimodal-bci-vr-rehab/blob/85cbeb6c73db74e675efc756b03d500c002e3110/backend/routes/auth.py
+[models]: https://github.com/YingNova/multimodal-bci-vr-rehab/tree/85cbeb6c73db74e675efc756b03d500c002e3110/backend/models
+[backend]: https://github.com/YingNova/multimodal-bci-vr-rehab/tree/85cbeb6c73db74e675efc756b03d500c002e3110/backend

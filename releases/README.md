@@ -1,6 +1,14 @@
-# Windows 游戏与原版 APP
+# 康复游戏演示与 Windows 原包
 
-这里提供五个 Unity 游戏和原版桌面 APP。单机版安装程序另行分发。原版 APP 的压缩包与 SQLite 安装包用途不同。
+**[观看康复游戏演示](rehab-app-demo.mp4)**　·　[APP 操作演示](../media/APP-demo.mp4)　·　[游戏视频校验值](VIDEO-SHA256SUMS.txt)
+
+若视频页无法在线预览，选择 **Download raw file** 下载后播放。
+
+**想安装单机版？** 前往 [GitHub Releases · v1.0.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0)，下载 [Windows x64 安装包](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)。安装包已含 APP、五款游戏和 SQLite。[查看安装与使用说明](../standalone/README.md)
+
+## 原版 APP 和五款游戏
+
+下面六个 ZIP 供单独体验原版程序或从源码构建时使用。
 
 | 压缩包 | 入口程序 | 内容 |
 | --- | --- | --- |
@@ -19,7 +27,7 @@
 
 ```powershell
 git lfs install
-git clone https://github.com/yyq080829/multimodal-bci-vr-rehab.git
+git clone https://github.com/YingNova/multimodal-bci-vr-rehab.git
 Set-Location multimodal-bci-vr-rehab
 git lfs pull
 .\releases\verify-download.ps1

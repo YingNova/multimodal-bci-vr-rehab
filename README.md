@@ -2,7 +2,9 @@
 
 **康游智创 · 基于多模态脑机接口的 VR + AR 脑卒中上肢康复系统**
 
-[项目演示](media/README.md) · [五款游戏](releases/README.md) · [运行与部署](rehab-sync/README.md) · [脑控接入](bridge/README.md) · [数据库](sql/README.md)
+**[下载 Windows x64 单机版 · v1.0.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)**　·　[安装与使用](#安装与运行)　·　[发布说明](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0)
+
+[APP 演示](media/APP-demo.mp4) · [游戏演示](releases/rehab-app-demo.mp4) · [五款游戏](releases/README.md) · [运行与部署](rehab-sync/README.md) · [脑控接入](bridge/README.md) · [数据库](sql/README.md)
 
 ## 项目简介
 
@@ -45,7 +47,7 @@ flowchart LR
 | --- | --- |
 | ![单机版登录页](media/screenshots/login.jpg) | ![使用演示账号的个人工作台](media/screenshots/dashboard.jpg) |
 
-以上界面来自 SQLite 单机版的演示账号。[观看原版 APP 的操作演示](media/rehab-app-demo.mp4)。
+以上界面使用单机版演示账号。观看 [APP 操作演示](media/APP-demo.mp4) 或 [康复游戏演示](releases/rehab-app-demo.mp4)。如果 GitHub 无法在线预览，请点击视频页的 **Download raw file** 下载后播放。
 
 ## 如何读训练记录
 
@@ -59,7 +61,7 @@ flowchart LR
 | --- | --- | --- |
 | 原始 Windows 成品 | 见 [releases](releases/README.md)，使用 Git LFS 拉取后解压。可单独体验游戏 | 原版程序各自管理，单独运行不会自动绑定新版账号 |
 | MySQL 联机版 | 用 [rehab-sync](rehab-sync/README.md) 构建 APP，按顺序运行 [建表脚本](sql/rehab-sync/schema.sql) 与 [汇总视图](sql/rehab-sync/review.sql) | 本机 MySQL 8，通过 [DataGrip 查询](sql/queries/DataGrip.sql) 核对 |
-| SQLite 单机版 | 使用单独分发的 Windows x64 安装包，或从[单机版源码](standalone/README.md)构建。包内含 APP、五款游戏和所需运行环境。无需另装 Python、MySQL 或 DataGrip | 当前 Windows 用户的本地数据库，账号和记录与 MySQL 版独立 |
+| SQLite 单机版 | 使用 [Windows x64 安装包](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)，或从[单机版源码](standalone/README.md)构建。包内含 APP、五款游戏和所需运行环境。无需另装 Python、MySQL 或 DataGrip | 当前 Windows 用户的本地数据库，账号和记录与 MySQL 版独立 |
 
 使用摄像头动作识别时请授权相机。要使用真实脑控输入，请在兼容的 HybridBCI 平台连接头环并开启在线模式，确认游戏与平台端口一致。安装包不含头环驱动和厂商平台。键盘练习仅供熟悉任务和调试。
 
@@ -74,12 +76,21 @@ flowchart LR
 
 ## 安装与运行
 
-### 方式一 · 给训练者安装单机版
+### 方式一 · 安装 SQLite 单机版
 
-1. 在目标电脑运行单独分发的 `Kangyou-Standalone-1.0.0-x64.exe`。仓库内的 `kangyouzhichuang-app-2.14.zip` 是原版 APP，不能替代这个安装程序。
-2. 从开始菜单或桌面打开「康游智创单机版」，注册本机账号。再次打开会提示已注册，输入密码登录。
-3. 在「康复训练」选择动作。若需头环，在「设置」中选择 HybridBCI 主程序，连接设备并开启在线采集，然后启动游戏。
-4. 退出游戏后，在「最近 60 场记录」打开「详情」。本机数据与 MySQL 联机版独立。卸载程序保留训练记录。
+**[下载安装包 · Windows x64 · 484 MiB](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)**　·　[校验文件](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/SHA256SUMS.txt)　·　[详细使用说明](standalone/README.md)
+
+1. **下载并核对**　登录有仓库读取权限的 GitHub 账号。在 [v1.0.0 发布页](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0) 的 **Assets** 下选择 `Kangyou-Standalone-1.0.0-x64.exe`。安装包已含 APP 和五款游戏，无需下载源码压缩包或另装 Python 和 MySQL。
+2. **安装与注册**　在 Windows 10 / 11 x64 上预留约 3 GB 空间。运行安装程序，选择「开始安装」。打开「康游智创单机版」，使用昵称注册。再次打开时按提示输入密码登录。
+3. **连接设备**　使用动作识别时允许访问摄像头。使用头环时另装驱动与 HybridBCI，在「设置」中选择平台主程序，连接头环并开启在线采集。平台和游戏统一使用端口 `8000`。
+4. **开始与回看**　从 APP「康复训练」启动一款游戏。退出游戏后，在「最近 60 场记录」中打开「详情」。请先退出游戏再关闭 APP。
+5. **备份**　在「设置」中打开数据目录，关闭游戏和 APP 后备份整个 `Data` 文件夹。数据库保存在当前 Windows 账户下，卸载后保留。数据库文件未加密，与 MySQL 版及云端均不自动同步。
+
+安装程序尚未签名。下载后可在该文件所在目录打开 PowerShell，用下列命令计算 SHA-256，与同一发布页的 `SHA256SUMS.txt` 核对。
+
+```powershell
+Get-FileHash .\Kangyou-Standalone-1.0.0-x64.exe -Algorithm SHA256
+```
 
 ### 方式二 · 获取源码与原版游戏
 
@@ -87,7 +98,7 @@ flowchart LR
 
 ```powershell
 git lfs install
-git clone https://github.com/yyq080829/multimodal-bci-vr-rehab.git
+git clone https://github.com/YingNova/multimodal-bci-vr-rehab.git
 Set-Location multimodal-bci-vr-rehab
 git lfs pull
 .\releases\verify-download.ps1
@@ -118,8 +129,8 @@ python prepare.py copy sensors app
 | [bridge/](bridge/) | 头环直连示例与模拟器 |
 | [sql/](sql/README.md) | SQLite 和 MySQL 表结构、查询脚本、旧库字典 |
 | [docs/](docs/) | 数据流、端口排查、部署和云端方案 |
-| [media/](media/) | 功能截图与演示视频 |
-| [releases/](releases/) | Git LFS 管理的原版桌面 APP 和五个游戏 ZIP |
+| [media/](media/) | APP 操作演示与界面截图 |
+| [releases/](releases/) | 游戏演示、原版桌面 APP 和五个游戏 ZIP。安装包在 [GitHub Releases](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0) |
 
 ## 开发资料
 

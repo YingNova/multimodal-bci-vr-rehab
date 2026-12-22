@@ -6,7 +6,11 @@
 
 ## 安装与首次使用
 
-1. 在 Windows 10 / 11 x64 电脑上准备 .NET Framework 4.8 和约 3 GB 可用空间。运行单独分发的 `Kangyou-Standalone-1.0.0-x64.exe`。当前安装程序未签名，建议分发时附上校验值。
+**[下载 Windows x64 安装包](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)**　·　[发布说明](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0)　·　[校验文件](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/SHA256SUMS.txt)
+
+登录有仓库读取权限的 GitHub 账号，在 **Assets** 下选择约 484 MiB 的 `.exe` 文件。
+
+1. 在 Windows 10 / 11 x64 电脑上准备 .NET Framework 4.8 和约 3 GB 可用空间。运行 `Kangyou-Standalone-1.0.0-x64.exe`。当前安装程序未签名，请先将安装包的 SHA-256 与发布页校验文件核对。
 2. 打开「康游智创单机版」，用昵称注册。再次打开会提示已注册的账号，登录仍需密码。没有邮箱找回功能。
 3. 从「康复训练」选择项目。已有评估结果可以转录，未知项留空。摄像头项目需要相机权限。头环项目需要另装设备驱动与 HybridBCI，在「设置」选择其主程序，开启在线采集，并让平台与游戏都使用端口 `8000`。
 4. 一次启动一款游戏。退出后回到「最近 60 场记录」看详情。通过 APP 启动才能把场次关联到登录账号。
