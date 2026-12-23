@@ -4,7 +4,9 @@
 
 **[下载 Windows x64 单机版 · v1.0.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)**　·　[安装与使用](#安装与运行)　·　[发布说明](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0)
 
-[APP 演示](media/APP-demo.mp4) · [游戏演示](releases/rehab-app-demo.mp4) · [五款游戏](releases/README.md) · [运行与部署](rehab-sync/README.md) · [脑控接入](bridge/README.md) · [数据库](sql/README.md)
+**[查看 APP 和游戏截图](#功能截图)** · **[在线播放 APP 演示](#桌面-app-演示)** · **[在线播放游戏演示](#康复游戏演示)**
+
+[五款游戏](releases/README.md) · [运行与部署](rehab-sync/README.md) · [脑控接入](bridge/README.md) · [数据库](sql/README.md)
 
 ## 项目简介
 
@@ -47,7 +49,7 @@ flowchart LR
 | --- | --- |
 | ![单机版登录页](media/screenshots/login.jpg) | ![使用演示账号的个人工作台](media/screenshots/dashboard.jpg) |
 
-以上界面使用单机版演示账号。观看 [APP 操作演示](media/APP-demo.mp4) 或 [康复游戏演示](releases/rehab-app-demo.mp4)。如果 GitHub 无法在线预览，请点击视频页的 **Download raw file** 下载后播放。
+以上 APP 界面使用单机版演示账号。
 
 ### 四个独立训练游戏
 
@@ -82,7 +84,7 @@ flowchart LR
 
 ### 在线播放
 
-播放器提供原视频的完整压缩副本。
+点击播放器中的播放按钮即可观看完整演示。原文件见 [APP 演示原视频](media/APP-demo.mp4) 和 [康复游戏原视频](releases/rehab-app-demo.mp4)。
 
 #### 桌面 APP 演示
 
