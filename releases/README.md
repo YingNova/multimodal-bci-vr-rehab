@@ -4,11 +4,25 @@
 
 若视频页无法在线预览，选择 **Download raw file** 下载后播放。
 
-**想安装单机版？** 前往 [GitHub Releases · v1.0.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0)，下载 [Windows x64 安装包](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)。安装包已含 APP、五款游戏和 SQLite。[查看安装与使用说明](../standalone/README.md)
+## 最新桌面程序与游戏
 
-## 原版 APP 和五款游戏
+**[单机安装版 1.2.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-Standalone-1.2.0-x64.exe)　·　[APP 解压版 2.14.2](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-APP-2.14.2-x64.zip)　·　[五款独立游戏](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.2.0)**
 
-下面六个 ZIP 供单独体验原版程序或从源码构建时使用。
+两套桌面程序已内置全部五项训练。只需单独运行游戏时，可下载下表中的 ZIP 并完整解压。请保留同目录的运行库与数据文件夹。单独启动不绑定 APP 账号。
+
+| 独立游戏 | Windows x64 下载 | 解压后入口 |
+| --- | --- | --- |
+| 大臂时钟 | [arm-skyclock-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/arm-skyclock-windows.zip) | `SkyClock Arm Rehab.exe` |
+| 前臂旋前旋后 | [forearm-rotation-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/forearm-rotation-windows.zip) | `XuanQianXuanHou.exe` |
+| 对指康复 | [finger-hands-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/finger-hands-windows.zip) | `HandsRehab2.exe` |
+| 脑机注意力与头动康复 | [brain-only-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/brain-only-windows.zip) | `BrainRehab2.exe` |
+| 多模态融合康复 | [spring-multimodal-bci-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/spring-multimodal-bci-windows.zip) | `SpringRehab.exe` |
+
+[核对本版 7 个文件的 SHA-256](SHA256SUMS-v1.2.0.txt) · [安装说明](../README.md#安装与运行)
+
+## 历史原包与构建依赖
+
+以下为旧版构建使用的 6 个 LFS 文件。旧版前臂入口为 BilibiliChangjingStudy.exe，新版使用 XuanQianXuanHou.exe。
 
 | 压缩包 | 入口程序 | 内容 |
 | --- | --- | --- |

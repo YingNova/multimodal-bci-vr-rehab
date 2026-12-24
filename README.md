@@ -2,7 +2,9 @@
 
 **康游智创 · 基于多模态脑机接口的 VR + AR 脑卒中上肢康复系统**
 
-**[下载 Windows x64 单机版 · v1.0.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)**　·　[安装与使用](#安装与运行)　·　[发布说明](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0)
+**[单机安装版 1.2.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-Standalone-1.2.0-x64.exe)　·　[APP 解压版 2.14.2](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-APP-2.14.2-x64.zip)　·　[五款独立游戏](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.2.0)**
+
+[安装与使用](#安装与运行) · [本版源码](studio/) · [发布记录](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.2.0)
 
 **[查看 APP 和游戏截图](#功能截图)** · **[在线播放 APP 演示](#桌面-app-演示)** · **[在线播放游戏演示](#康复游戏演示)**
 
@@ -49,7 +51,15 @@ flowchart LR
 | --- | --- |
 | ![单机版登录页](media/screenshots/login.jpg) | ![使用演示账号的个人工作台](media/screenshots/dashboard.jpg) |
 
-以上 APP 界面使用单机版演示账号。
+| 患者 · 问卷提交后的游戏等级 | 医生 · 独立演示档案 |
+| --- | --- |
+| ![自评结果和推荐入口](media/screenshots/level.jpg) | ![医生查看五款游戏的训练示例](media/screenshots/demo.jpg) |
+| **医生 · 模拟趋势与训练明细** | **单机版 · 选择安装位置** |
+| ![模拟曲线](media/screenshots/demo-case.jpg) | ![自选安装路径](media/screenshots/setup-120.png) |
+
+以上截图使用测试账号和演示数据。游戏等级仅用于选择游戏。
+
+[查看 APP 2.14.2 训练界面](media/screenshots/app-2142.jpg)
 
 ### 四个独立训练游戏
 
@@ -84,7 +94,7 @@ flowchart LR
 
 ### 在线播放
 
-点击播放器中的播放按钮即可观看完整演示。原文件见 [APP 演示原视频](media/APP-demo.mp4) 和 [康复游戏原视频](releases/rehab-app-demo.mp4)。
+视频保留早期版本的操作过程，新版界面见上方截图。原文件见 [APP 演示原视频](media/APP-demo.mp4) 和 [康复游戏原视频](releases/rehab-app-demo.mp4)。
 
 #### 桌面 APP 演示
 
@@ -106,7 +116,8 @@ https://github.com/user-attachments/assets/f7b40e6a-0cd5-4025-bec7-48adb1878717
 | --- | --- | --- |
 | 原始 Windows 成品 | 见 [releases](releases/README.md)，使用 Git LFS 拉取后解压。可单独体验游戏 | 原版程序各自管理，单独运行不会自动绑定新版账号 |
 | MySQL 联机版 | 用 [rehab-sync](rehab-sync/README.md) 构建 APP，按顺序运行 [建表脚本](sql/rehab-sync/schema.sql) 与 [汇总视图](sql/rehab-sync/review.sql) | 本机 MySQL 8，通过 [DataGrip 查询](sql/queries/DataGrip.sql) 核对 |
-| SQLite 单机版 | 使用 [Windows x64 安装包](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)，或从[单机版源码](standalone/README.md)构建。包内含 APP、五款游戏和所需运行环境。无需另装 Python、MySQL 或 DataGrip | 当前 Windows 用户的本地数据库，账号和记录与 MySQL 版独立 |
+| SQLite 单机版 1.2.0 | [安装程序](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-Standalone-1.2.0-x64.exe)，可选择安装目录 | 当前 Windows 用户的 KangyouBCI/Standalone/Data |
+| APP 2.14.2 | [完整解压后运行](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-APP-2.14.2-x64.zip)，含可选助手 | 当前 Windows 用户的 KangyouBCI/Desktop214/Data |
 
 使用摄像头动作识别时请授权相机。要使用真实脑控输入，请在兼容的 HybridBCI 平台连接头环并开启在线模式，确认游戏与平台端口一致。安装包不含头环驱动和厂商平台。键盘练习仅供熟悉任务和调试。
 
@@ -114,28 +125,37 @@ https://github.com/user-attachments/assets/f7b40e6a-0cd5-4025-bec7-48adb1878717
 
 | 场景 | 需要准备 |
 | --- | --- |
-| 运行 SQLite 安装包 | Windows 10 / 11 x64、.NET Framework 4.8，系统盘建议预留 3 GB。内置 Python 运行环境与 SQLite |
+| 运行 SQLite 安装包 | Windows 10 / 11 x64、.NET Framework 4.8，安装盘建议预留 3 GB。内置 Python 运行环境与 SQLite |
 | 运行 MySQL 联机版 | Windows x64、Python 3.13、MySQL 8 和 [依赖清单](rehab-sync/requirements.txt)。DataGrip 仅用于查询 |
 | 从源码构建 | Windows x64、Unity 2022.3.62f2c1 的 Mono 工具链、Python 3.13、原版 APP 与 5 个完整游戏目录。单机版构建还需 Node.js 和 Windows 编译工具 |
 | 真实设备输入 | 肩臂和手部动作用摄像头。头环任务需兼容的设备、驱动、蓝牙及 HybridBCI |
 
 ## 安装与运行
 
-### 方式一 · 安装 SQLite 单机版
+### 方式一 · 安装或解压最新版
 
-**[下载安装包 · Windows x64 · 484 MiB](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/Kangyou-Standalone-1.0.0-x64.exe)**　·　[校验文件](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.0.0/SHA256SUMS.txt)　·　[详细使用说明](standalone/README.md)
+**[单机安装版 1.2.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-Standalone-1.2.0-x64.exe)　·　[APP 解压版 2.14.2](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-APP-2.14.2-x64.zip)　·　[五款独立游戏](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.2.0)**
 
-1. **下载并核对**　登录有仓库读取权限的 GitHub 账号。在 [v1.0.0 发布页](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0) 的 **Assets** 下选择 `Kangyou-Standalone-1.0.0-x64.exe`。安装包已含 APP 和五款游戏，无需下载源码压缩包或另装 Python 和 MySQL。
-2. **安装与注册**　在 Windows 10 / 11 x64 上预留约 3 GB 空间。运行安装程序，选择「开始安装」。打开「康游智创单机版」，使用昵称注册。再次打开时按提示输入密码登录。
-3. **连接设备**　使用动作识别时允许访问摄像头。使用头环时另装驱动与 HybridBCI，在「设置」中选择平台主程序，连接头环并开启在线采集。平台和游戏统一使用端口 `8000`。
-4. **开始与回看**　从 APP「康复训练」启动一款游戏。退出游戏后，在「最近 60 场记录」中打开「详情」。请先退出游戏再关闭 APP。
-5. **备份**　在「设置」中打开数据目录，关闭游戏和 APP 后备份整个 `Data` 文件夹。数据库保存在当前 Windows 账户下，卸载后保留。数据库文件未加密，与 MySQL 版及云端均不自动同步。
+1. 登录有仓库读取权限的 GitHub 账号，选择一种桌面程序。两版均自带 SQLite、五款游戏和 Python 运行环境。更新前退出旧程序和游戏，备份数据目录。
+2. 单机版可点「浏览」自选路径。安装器自动使用 KangyouBCI 子文件夹，选择其他路径时会保留旧程序。APP 请完整解压到新文件夹，运行「康游智创.exe」。
+3. 患者进入「康复训练」，完成 10 题自评并查看等级和推荐。由桌面程序启动游戏，结束后查看「康复进度」。医生可从「演示档案」查看 8 份示例和 48 场模拟记录。正式患者需在「我的档案」主动关联医生。
+4. 摄像头训练需要相机权限。头环输入需要驱动和 HybridBCI，开启在线采集并使用端口 8000。脑电文件导入支持 EDF、BDF 和频段汇总 CSV。
+5. 在设置中打开数据目录，关闭游戏和桌面程序后备份整个 Data 文件夹。本机数据库未加密。两版数据互相独立，也不自动同步到 MySQL 或云端。
 
-安装程序尚未签名。下载后可在该文件所在目录打开 PowerShell，用下列命令计算 SHA-256，与同一发布页的 `SHA256SUMS.txt` 核对。
+[查看本次发布的 SHA-256](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/SHA256SUMS.txt)。安装包未签名，下载后可在 PowerShell 核对文件摘要。
 
 ```powershell
-Get-FileHash .\Kangyou-Standalone-1.0.0-x64.exe -Algorithm SHA256
+Get-FileHash .\Kangyou-Standalone-1.2.0-x64.exe -Algorithm SHA256
+Get-FileHash .\Kangyou-APP-2.14.2-x64.zip -Algorithm SHA256
 ```
+
+| 独立游戏 | Windows x64 下载 | 解压后入口 |
+| --- | --- | --- |
+| 大臂时钟 | [arm-skyclock-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/arm-skyclock-windows.zip) | `SkyClock Arm Rehab.exe` |
+| 前臂旋前旋后 | [forearm-rotation-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/forearm-rotation-windows.zip) | `XuanQianXuanHou.exe` |
+| 对指康复 | [finger-hands-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/finger-hands-windows.zip) | `HandsRehab2.exe` |
+| 脑机注意力与头动康复 | [brain-only-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/brain-only-windows.zip) | `BrainRehab2.exe` |
+| 多模态融合康复 | [spring-multimodal-bci-windows.zip](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/spring-multimodal-bci-windows.zip) | `SpringRehab.exe` |
 
 ### 方式二 · 获取源码与原版游戏
 
@@ -169,13 +189,14 @@ python prepare.py copy sensors app
 
 | 目录 | 内容 |
 | --- | --- |
-| [standalone/](standalone/) | SQLite 单机版服务、桌面接入、安装程序构建与测试 |
+| [studio/](studio/) | 单机版 1.2.0 和 APP 2.14.2 实际交付源码、安装器和版本校验 |
+| [standalone/](standalone/) | 历史单机版 1.0 构建与测试 |
 | [rehab-sync/](rehab-sync/) | MySQL 联机版、共享 Unity 采集组件与原包适配 |
 | [bridge/](bridge/) | 头环直连示例与模拟器 |
 | [sql/](sql/README.md) | SQLite 和 MySQL 表结构、查询脚本、旧库字典 |
 | [docs/](docs/) | 数据流、端口排查、部署和云端方案 |
 | [media/](media/) | APP 操作演示与界面截图 |
-| [releases/](releases/) | 游戏演示、原版桌面 APP 和五个游戏 ZIP。安装包在 [GitHub Releases](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.0.0) |
+| [releases/](releases/) | 游戏演示、原版桌面 APP 和五个游戏 ZIP。安装包在 [GitHub Releases](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.2.0) |
 
 ## 开发资料
 

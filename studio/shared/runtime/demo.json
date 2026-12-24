@@ -1,0 +1,364 @@
+[
+  {
+    "id": "202605001",
+    "name": "王建国",
+    "gender": "男",
+    "age": 61,
+    "diagnosis": "脑梗死后遗症（右侧偏瘫）",
+    "brunnstrom": "Ⅲ",
+    "level": "中级",
+    "firstVisit": "2026-02-01",
+    "game": "arm",
+    "metric": "目标角度保持成功",
+    "total": 12,
+    "unit": "次",
+    "sessions": [
+      {
+        "time": "2026-10-13 10:12",
+        "minutes": 14,
+        "success": 5
+      },
+      {
+        "time": "2026-10-16 13:19",
+        "minutes": 15,
+        "success": 6
+      },
+      {
+        "time": "2026-10-19 16:26",
+        "minutes": 17,
+        "success": 7
+      },
+      {
+        "time": "2026-10-22 11:33",
+        "minutes": 14,
+        "success": 6
+      },
+      {
+        "time": "2026-10-25 14:40",
+        "minutes": 16,
+        "success": 8
+      },
+      {
+        "time": "2026-10-27 10:24",
+        "minutes": 16,
+        "success": 9
+      }
+    ]
+  },
+  {
+    "id": "202605002",
+    "name": "刘屹",
+    "gender": "男",
+    "age": 58,
+    "diagnosis": "脑出血恢复期（左侧偏瘫）",
+    "brunnstrom": "Ⅱ",
+    "level": "初级",
+    "firstVisit": "2026-03-15",
+    "game": "brain",
+    "metric": "成功穿环",
+    "total": 10,
+    "unit": "次",
+    "sessions": [
+      {
+        "time": "2026-10-13 11:24",
+        "minutes": 9,
+        "success": 4
+      },
+      {
+        "time": "2026-10-16 14:31",
+        "minutes": 10,
+        "success": 6
+      },
+      {
+        "time": "2026-10-19 09:38",
+        "minutes": 12,
+        "success": 5
+      },
+      {
+        "time": "2026-10-22 12:45",
+        "minutes": 9,
+        "success": 6
+      },
+      {
+        "time": "2026-10-25 15:52",
+        "minutes": 11,
+        "success": 7
+      },
+      {
+        "time": "2026-10-27 09:41",
+        "minutes": 11,
+        "success": 7
+      }
+    ]
+  },
+  {
+    "id": "202605007",
+    "name": "陈建国",
+    "gender": "男",
+    "age": 55,
+    "diagnosis": "脑梗死后遗症（右侧偏瘫）",
+    "brunnstrom": "Ⅴ",
+    "level": "高级",
+    "game": "fusion",
+    "metric": "完成训练环节",
+    "total": 4,
+    "unit": "项",
+    "sessions": [
+      {
+        "time": "2026-10-12 16:24",
+        "minutes": 17,
+        "success": 2
+      },
+      {
+        "time": "2026-10-15 11:31",
+        "minutes": 18,
+        "success": 3
+      },
+      {
+        "time": "2026-10-18 14:38",
+        "minutes": 20,
+        "success": 3
+      },
+      {
+        "time": "2026-10-21 09:45",
+        "minutes": 17,
+        "success": 4
+      },
+      {
+        "time": "2026-10-24 12:52",
+        "minutes": 19,
+        "success": 3
+      },
+      {
+        "time": "2026-10-26 16:52",
+        "minutes": 19,
+        "success": 4
+      }
+    ]
+  },
+  {
+    "id": "202605003",
+    "name": "李媛",
+    "gender": "女",
+    "age": 54,
+    "diagnosis": "脑梗死后遗症（左侧偏瘫）",
+    "brunnstrom": "Ⅳ",
+    "level": "高级",
+    "game": "forearm",
+    "metric": "旋前旋后方向正确",
+    "total": 20,
+    "unit": "次",
+    "sessions": [
+      {
+        "time": "2026-10-12 12:36",
+        "minutes": 13,
+        "success": 11
+      },
+      {
+        "time": "2026-10-15 15:43",
+        "minutes": 14,
+        "success": 13
+      },
+      {
+        "time": "2026-10-18 10:50",
+        "minutes": 16,
+        "success": 12
+      },
+      {
+        "time": "2026-10-21 13:57",
+        "minutes": 13,
+        "success": 15
+      },
+      {
+        "time": "2026-10-24 16:04",
+        "minutes": 15,
+        "success": 15
+      },
+      {
+        "time": "2026-10-26 15:03",
+        "minutes": 15,
+        "success": 16
+      }
+    ]
+  },
+  {
+    "id": "202605005",
+    "name": "刘妍",
+    "gender": "女",
+    "age": 47,
+    "diagnosis": "脑梗死恢复期（右侧偏瘫）",
+    "brunnstrom": "Ⅲ",
+    "level": "中级",
+    "game": "hand",
+    "metric": "对指与握放成功",
+    "total": 12,
+    "unit": "次",
+    "sessions": [
+      {
+        "time": "2026-10-12 14:00",
+        "minutes": 12,
+        "success": 6
+      },
+      {
+        "time": "2026-10-15 09:07",
+        "minutes": 13,
+        "success": 7
+      },
+      {
+        "time": "2026-10-18 12:14",
+        "minutes": 15,
+        "success": 9
+      },
+      {
+        "time": "2026-10-21 15:21",
+        "minutes": 12,
+        "success": 8
+      },
+      {
+        "time": "2026-10-24 10:28",
+        "minutes": 14,
+        "success": 9
+      },
+      {
+        "time": "2026-10-26 10:37",
+        "minutes": 14,
+        "success": 10
+      }
+    ]
+  },
+  {
+    "id": "202605004",
+    "name": "王凯谦",
+    "gender": "男",
+    "age": 66,
+    "diagnosis": "脑卒中后右侧偏瘫伴肩手综合征",
+    "brunnstrom": "Ⅱ",
+    "level": "初级",
+    "game": "brain",
+    "metric": "成功穿环",
+    "total": 10,
+    "unit": "次",
+    "sessions": [
+      {
+        "time": "2026-10-11 13:48",
+        "minutes": 7,
+        "success": 3
+      },
+      {
+        "time": "2026-10-14 16:55",
+        "minutes": 8,
+        "success": 5
+      },
+      {
+        "time": "2026-10-17 11:02",
+        "minutes": 10,
+        "success": 4
+      },
+      {
+        "time": "2026-10-20 14:09",
+        "minutes": 7,
+        "success": 6
+      },
+      {
+        "time": "2026-10-23 09:16",
+        "minutes": 9,
+        "success": 5
+      },
+      {
+        "time": "2026-10-25 14:18",
+        "minutes": 9,
+        "success": 6
+      }
+    ]
+  },
+  {
+    "id": "202605008",
+    "name": "周淑华",
+    "gender": "女",
+    "age": 63,
+    "diagnosis": "脑卒中后左侧偏瘫",
+    "brunnstrom": "Ⅳ",
+    "level": "高级",
+    "game": "forearm",
+    "metric": "旋前旋后方向正确",
+    "total": 20,
+    "unit": "次",
+    "sessions": [
+      {
+        "time": "2026-10-11 09:36",
+        "minutes": 15,
+        "success": 12
+      },
+      {
+        "time": "2026-10-14 12:43",
+        "minutes": 16,
+        "success": 12
+      },
+      {
+        "time": "2026-10-17 15:50",
+        "minutes": 18,
+        "success": 15
+      },
+      {
+        "time": "2026-10-20 10:57",
+        "minutes": 15,
+        "success": 14
+      },
+      {
+        "time": "2026-10-23 13:04",
+        "minutes": 17,
+        "success": 16
+      },
+      {
+        "time": "2026-10-25 09:26",
+        "minutes": 17,
+        "success": 17
+      }
+    ]
+  },
+  {
+    "id": "202605006",
+    "name": "谢俊昌",
+    "gender": "男",
+    "age": 69,
+    "diagnosis": "脑出血后遗症（左侧偏瘫）",
+    "brunnstrom": "Ⅲ",
+    "level": "中级",
+    "game": "arm",
+    "metric": "目标角度保持成功",
+    "total": 12,
+    "unit": "次",
+    "sessions": [
+      {
+        "time": "2026-10-10 15:12",
+        "minutes": 11,
+        "success": 4
+      },
+      {
+        "time": "2026-10-13 10:19",
+        "minutes": 12,
+        "success": 6
+      },
+      {
+        "time": "2026-10-16 13:26",
+        "minutes": 14,
+        "success": 5
+      },
+      {
+        "time": "2026-10-19 16:33",
+        "minutes": 11,
+        "success": 7
+      },
+      {
+        "time": "2026-10-22 11:40",
+        "minutes": 13,
+        "success": 8
+      },
+      {
+        "time": "2026-10-24 16:45",
+        "minutes": 13,
+        "success": 8
+      }
+    ]
+  }
+]

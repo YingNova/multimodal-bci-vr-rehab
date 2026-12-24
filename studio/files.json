@@ -1,0 +1,130 @@
+{
+  "APP": {
+    "resources/app/app/assistant.js": [
+      "APP/resources/app/app/assistant.js",
+      "7f286da220b3631a7a7e306634be5f76e091f1b727e82d0d62c814b25fec81a7"
+    ],
+    "resources/app/app/care.css": [
+      "shared/resources/app/app/care.css",
+      "be01feb37c018b3171e5a3789425ac2657545a72e96d1da18472174192d45be2"
+    ],
+    "resources/app/app/care.js": [
+      "shared/resources/app/app/care.js",
+      "4173fefd87fddad252eab0b784f4de0b32f3eca855d41451a1c45ec496ba468b"
+    ],
+    "resources/app/app/eeg.js": [
+      "shared/resources/app/app/eeg.js",
+      "7cd94e01adccbfbac9b21fca18906e554abec496bacdf3daacb6dddba73bc515"
+    ],
+    "resources/app/app/fa/all.min.css": [
+      "shared/resources/app/app/fa/all.min.css",
+      "5ceaaba22d75b58e04150311f596306562a3e595e27ed4b1dfa451b82dda9e50"
+    ],
+    "resources/app/app/index.html": [
+      "APP/resources/app/app/index.html",
+      "bcc06264ad51e1617480de6743e2df26b447075269e4d56ecad02cbe03d636e6"
+    ],
+    "resources/app/app/scale-images.js": [
+      "shared/resources/app/app/scale-images.js",
+      "c23f6c9c5c4c62c42bd89aa6884081d378c43fa4f2dd14e6b2bfb7b23f5e9ba1"
+    ],
+    "resources/app/main.js": [
+      "APP/resources/app/main.js",
+      "39f2c158480c28f5d1149ef23f758a4f217352c0fc346783e61e8b8834cd877e"
+    ],
+    "resources/app/package.json": [
+      "APP/resources/app/package.json",
+      "39b853ccf2b91b37dd6ead9b378e6f0bcb978c96732701f631b5a8c1701bf311"
+    ],
+    "resources/app/preload.js": [
+      "shared/resources/app/preload.js",
+      "870eb27b0023b67aa956b795c88150a92a171532dea740f18efeb8184ab3707b"
+    ],
+    "runtime/clinic.py": [
+      "shared/runtime/clinic.py",
+      "668fa925fe494436d4d283facdcec9244e77ef4877d0f549355fe79c2b5a4283"
+    ],
+    "runtime/clinic.sql": [
+      "shared/runtime/clinic.sql",
+      "824d5f781783bec369fbe1ca1f2fa2fda287f48694f48ca54fa8149b2c3b69da"
+    ],
+    "runtime/demo.json": [
+      "shared/runtime/demo.json",
+      "29fff8c62679ea7e4a99c5286b8f932e8a6b50a41faae08e3990890449319b80"
+    ],
+    "runtime/review.sql": [
+      "shared/runtime/review.sql",
+      "304ed71e675d16ad87c417575b4ae0b46b94cb7ea553f4962c58930448078056"
+    ],
+    "runtime/schema.sql": [
+      "shared/runtime/schema.sql",
+      "d33687ca08d316b17aa2695d9136ad93cb0c89b0e46361623c13e846ca8e7fc1"
+    ],
+    "runtime/service.py": [
+      "shared/runtime/service.py",
+      "ff92de05da7a249846120a0735fdaf21bb8d3a78c4be79c3a75f6a21863d2e1a"
+    ]
+  },
+  "Standalone": {
+    "resources/app/app/care.css": [
+      "shared/resources/app/app/care.css",
+      "be01feb37c018b3171e5a3789425ac2657545a72e96d1da18472174192d45be2"
+    ],
+    "resources/app/app/care.js": [
+      "shared/resources/app/app/care.js",
+      "4173fefd87fddad252eab0b784f4de0b32f3eca855d41451a1c45ec496ba468b"
+    ],
+    "resources/app/app/eeg.js": [
+      "shared/resources/app/app/eeg.js",
+      "7cd94e01adccbfbac9b21fca18906e554abec496bacdf3daacb6dddba73bc515"
+    ],
+    "resources/app/app/fa/all.min.css": [
+      "shared/resources/app/app/fa/all.min.css",
+      "5ceaaba22d75b58e04150311f596306562a3e595e27ed4b1dfa451b82dda9e50"
+    ],
+    "resources/app/app/index.html": [
+      "Standalone/resources/app/app/index.html",
+      "0e62d29a3879c55232b209a9fb5f61f8e90a2a0ff6385572035f82e7137c67ad"
+    ],
+    "resources/app/app/scale-images.js": [
+      "shared/resources/app/app/scale-images.js",
+      "c23f6c9c5c4c62c42bd89aa6884081d378c43fa4f2dd14e6b2bfb7b23f5e9ba1"
+    ],
+    "resources/app/main.js": [
+      "Standalone/resources/app/main.js",
+      "973e9af2f5b49c409fbf2956d9713fdf48ffce0666e0c6be465a17dd3ed720e3"
+    ],
+    "resources/app/package.json": [
+      "Standalone/resources/app/package.json",
+      "cc2893c38b9175ad25282dbf5a3bcdbf236ddf32c1d4b0ce6fbb97e7ff121b6f"
+    ],
+    "resources/app/preload.js": [
+      "shared/resources/app/preload.js",
+      "870eb27b0023b67aa956b795c88150a92a171532dea740f18efeb8184ab3707b"
+    ],
+    "runtime/clinic.py": [
+      "shared/runtime/clinic.py",
+      "668fa925fe494436d4d283facdcec9244e77ef4877d0f549355fe79c2b5a4283"
+    ],
+    "runtime/clinic.sql": [
+      "shared/runtime/clinic.sql",
+      "824d5f781783bec369fbe1ca1f2fa2fda287f48694f48ca54fa8149b2c3b69da"
+    ],
+    "runtime/demo.json": [
+      "shared/runtime/demo.json",
+      "29fff8c62679ea7e4a99c5286b8f932e8a6b50a41faae08e3990890449319b80"
+    ],
+    "runtime/review.sql": [
+      "shared/runtime/review.sql",
+      "304ed71e675d16ad87c417575b4ae0b46b94cb7ea553f4962c58930448078056"
+    ],
+    "runtime/schema.sql": [
+      "shared/runtime/schema.sql",
+      "d33687ca08d316b17aa2695d9136ad93cb0c89b0e46361623c13e846ca8e7fc1"
+    ],
+    "runtime/service.py": [
+      "shared/runtime/service.py",
+      "ff92de05da7a249846120a0735fdaf21bb8d3a78c4be79c3a75f6a21863d2e1a"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+#level-result{position:fixed;inset:0;margin:auto;padding:0;width:min(468px,90vw);max-height:94vh;border:0;border-radius:27px;background:transparent;overflow:visible;color:#183553;box-shadow:0 24px 88px #081c4045}
+#level-result::backdrop{background:rgba(12,31,55,.55);backdrop-filter:blur(4px)}
+.result-content{max-height:94vh;overflow:auto;border-radius:inherit;background:radial-gradient(circle at 50% 6%,#ddf7ff 0,transparent 42%),linear-gradient(#f4f8ff,#fff 65%);padding:30px 34px;text-align:center;position:relative}
+.result-close{position:absolute;right:16px;top:16px;border:0;border-radius:50%;width:34px;height:34px;background:#fff;color:#546885;cursor:pointer;font-size:18px}
+.result-close:hover{background:#e1ebf9}
+.result-crest{font-size:50px;line-height:1.25}
+.result-label{color:#217666;font-size:15px;margin:6px 0 18px;letter-spacing:1px;font-weight:600}
+#level-title small{display:block;font-size:18px;font-weight:600}
+#level-title strong{display:block;font-size:clamp(58px,10vh,86px);line-height:1.3;color:#2363b3;letter-spacing:.08em;text-indent:.08em;font-weight:900}
+.result-score{font-size:15px;color:#506988}
+.result-score b{font-size:19px;color:#233f63}
+#level-desc{padding:15px 8px;margin:20px 0 11px;background:#edf6ff;color:#265a96;font-size:16px;border-radius:14px;line-height:1.55}
+.result-note{color:#63728a;font-size:13px;margin-bottom:20px}
+#level-result .btn{padding:14px;width:100%;justify-content:center;font-size:17px}
+#level-result.paused #level-desc{background:#fff3dd;color:#8b4c10}
+#level-result.paused .result-crest,#level-result.paused .result-label{color:#945415}
+.streamers{position:absolute;top:26%;left:50%;pointer-events:none;user-select:none}
+.streamers i{position:absolute;width:8px;height:14px;border-radius:2px;opacity:0}
+.streamers i:nth-child(3n){height:8px;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+ #level-result[open] .result-content{animation:rise-level .32s ease-out}
+ #level-result[open]:not(.paused) strong{animation:reveal-level .65s ease-out}
+ @keyframes rise-level{from{opacity:.4;transform:translateY(12px)}}
+ @keyframes reveal-level{from{transform:scale(.78)}65%{transform:scale(1.08)}}
+}
+@media(max-height:570px){.result-content{padding:16px 20px}.result-crest{font-size:36px}.result-label{margin:2px 0 6px}#level-desc{margin:9px 0;padding:8px}}
+#view-demo .vh{display:flex;align-items:center;justify-content:space-between}
+.sample-notice{padding:13px 18px;border-radius:12px;background:#e4edf9;margin:0 0 16px;color:#335f92;font-size:14px}
+.sample-notice i{margin-right:7px}
+#view-demo .sample-tools h3{margin:0}
+.sample-tools #demo-game,.sample-tools #demo-search{width:auto;max-width:100%}
+.sample-row{font:inherit;cursor:pointer;display:grid;grid-template-columns:122px 108px minmax(202px,1fr) 66px 74px 18px;gap:10px;align-items:center;text-align:left;background:transparent;width:100%;padding:14px 10px;border:none;border-top:1px solid #e5ecf4;font-size:15px;color:#273951}
+.sample-row:hover,.sample-row:focus-visible{background:#f3f8ff}
+.sample-row time{position:relative;color:#506481;font-size:13px;padding-left:21px;font-variant-numeric:tabular-nums}
+.sample-row time:before{content:"";position:absolute;left:0;top:5px;width:10px;height:10px;background:var(--tone);border-radius:50%}
+.sample-row small,.sample-bio small{margin-top:4px;font-size:13px;color:#60728d}
+.sample-level{color:#285c97;background:#edf5ff;border-radius:15px;font-weight:600;font-size:13px;padding:4px 12px;justify-self:start}
+.sample-row>i{color:#8399b4}
+.sample-task i{width:20px;color:var(--tone)}
+.sample-who b{color:#285c97}
+.sample-bio{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sample-bio b{font-size:21px}
+@media(max-width:1100px){.sample-row{grid-template-columns:107px 82px 1fr 54px 60px 12px;font-size:14px;gap:5px;padding:12px 0}.sample-detail .panels{grid-template-columns:1fr}.sample-level{padding:4px 8px}}
+@media(max-width:880px){.sample-row{grid-template-columns:1fr 1fr 1fr}.sample-task{grid-column:1/3;grid-row:2}.sample-row>i{display:none}.sample-tools h3{flex-basis:100%}}
