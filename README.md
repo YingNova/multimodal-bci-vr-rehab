@@ -57,7 +57,7 @@ flowchart LR
 | **医生 · 模拟趋势与训练明细** | **单机版 · 选择安装位置** |
 | ![模拟曲线](media/screenshots/demo-case.jpg) | ![自选安装路径](media/screenshots/setup-120.png) |
 
-以上截图使用测试账号和演示数据。游戏等级仅用于选择游戏。
+以上截图使用测试账号和演示数据。游戏等级仅用于选择游戏。_APP内Agent分析脑电数据，可参考releases里面的BDF文件。_
 
 [查看 APP 2.14.2 训练界面](media/screenshots/app-2142.jpg)
 
