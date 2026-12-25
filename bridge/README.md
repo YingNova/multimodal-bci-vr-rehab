@@ -13,7 +13,7 @@
 ## 一、先弄清数据链路（重要）
 
 ```
-脑电头环(蓝牙) ─► 科创平台 HNNKTechPlatform.exe ──TCP 8000──► 你的 Unity 程序(执行器)
+脑电头环(蓝牙) ─► 科创平台 HNNKTechPlatform.exe ──TCP 8000──►  Unity 程序(执行器)
                   (算法跑在平台里)                [4字节大端长度+JSON]
 ```
 
@@ -27,7 +27,7 @@
 
 ## 二、平台侧操作（一次性配置）
 
-1. 登录平台 → 选机构（脑机接口大赛 + 你的赛题）→ 基础篇。
+1. 登录平台 → 选机构→ 基础篇。
 2. 顶栏头环图标 → 设备管理 → 开头环电源 → 连接指引 → 刷新 → 双击与头环内侧编号一致的蓝牙设备。
    （5 通道头环：有发区 4 个电极注导电膏；单通道头环免导电膏）
 3. 左侧"基础开发" → **多模态综合控制** → **自定义系统** → **新增**：
@@ -40,7 +40,7 @@
 6. （每次实验前）若头动控制漂移，点平台上的"陀螺仪校准"；Unity 侧在开始游戏时调一次 `CalibrateGyro()`。
 
 你的自定义范式存在 `package20260824151614/module/multimodal/config/4681.json`，
-`terminalFilePath` 字段就是 Unity exe 的注册路径（你已注册过 `E:/2CompetitionFiles/finalunity/brain/BrainRehab2.exe`）。
+`terminalFilePath` 字段就是 Unity exe 的注册路径（已注册过的路径 `E:/2CompetitionFiles/finalunity/brain/BrainRehab2.exe`**可以自定义**）。
 
 ## 三、Unity 侧接入
 
