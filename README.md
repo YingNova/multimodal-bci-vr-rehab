@@ -2,7 +2,7 @@
 
 **康游智创 · 基于多模态脑机接口的 VR + AR 脑卒中上肢康复系统**
 
-**[单机安装版 1.2.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-Standalone-1.2.0-x64.exe)　·　[APP 解压版 2.14.2](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-APP-2.14.2-x64.zip)　·　[五款独立游戏](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.2.0)**
+**[单机安装版 1.2.0](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-Standalone-1.2.0-x64.exe)　·　[APP 解压版 2.14.2](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/download/v1.2.0/Kangyou-APP-2.14.2-x64.zip)　·　[五款独立游戏](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.2.0)**  _**都要安装在英文目录下，否则MediaPipeUnity无法开启摄像头。**_
 
 [安装与使用](#安装与运行) · [本版源码](studio/) · [发布记录](https://github.com/YingNova/multimodal-bci-vr-rehab/releases/tag/v1.2.0)
 
